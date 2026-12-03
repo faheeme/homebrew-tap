@@ -1,8 +1,8 @@
 class Feterm < Formula
   desc "GPU-rendered terminal with Cisco, Arista and Juniper syntax highlighting"
   homepage "https://faheeme.gitlab.io/feterm-site/"
-  url "https://gitlab.com/faheeme/feterm/-/archive/v0.5.9/feterm-v0.5.9.tar.gz"
-  sha256 "105ab197b88a993a6032cecd40619a10ec07817525a1640db4e58addaca65022"
+  url "https://gitlab.com/faheeme/feterm/-/archive/v0.6.1/feterm-v0.6.1.tar.gz"
+  sha256 "37ea521931158a40e280032a41d0641f0b94ad146d01726c8a90e491d2e73246"
   license "MIT"
   head "https://gitlab.com/faheeme/feterm.git", branch: "main"
 
