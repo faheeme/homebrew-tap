@@ -36,6 +36,14 @@ jobs:
       - name: Set up git
         uses: Homebrew/actions/git-user-config@d482da0e602890d3160aade42e72c8556103bf04 # main
 
+      # pull_request checks out the PR's merge commit, which already holds the change,
+      # so pr-pull's cherry-pick would be empty: start from this repository's main.
+      - name: Start from main
+        run: |
+          tap="$(brew --repo "$GITHUB_REPOSITORY")"
+          git -C "$tap" fetch --no-tags origin main
+          git -C "$tap" checkout -B main origin/main
+
       - name: Pull bottles
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
