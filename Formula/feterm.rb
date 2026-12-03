@@ -6,6 +6,13 @@ class Feterm < Formula
   license "MIT"
   head "https://gitlab.com/faheeme/feterm.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/faheeme/homebrew-tap/releases/download/feterm-0.6.1"
+    rebuild 1
+    sha256 arm64_tahoe:   "ca8d444412d60a1ee3cf0b0ee2fbadcf4b188e508c897e6c56989cb87fc55d83"
+    sha256 arm64_sequoia: "11963fa5fd0322d0c1ff4832d857622bf6c0ca2dd10923d6f56ebac8acb1b0e3"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "fontconfig"
   depends_on "freetype"
