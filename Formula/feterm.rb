@@ -36,10 +36,20 @@ class Feterm < Formula
   end
 
   def caveats
-    <<~EOS
+    s = <<~EOS
       To launch FeTerm from Launchpad, the Dock or Spotlight:
         ln -sf #{opt_prefix}/FeTerm.app /Applications/FeTerm.app
     EOS
+    if Hardware::CPU.intel?
+      s += <<~EOS
+
+        Homebrew no longer provides ready-built packages for Intel Macs, so this
+        install and every upgrade compile FeTerm's libraries from source. The
+        Intel disk image installs in seconds instead:
+          https://faheeme.gitlab.io/feterm-site/download.html
+      EOS
+    end
+    s
   end
 
   test do
