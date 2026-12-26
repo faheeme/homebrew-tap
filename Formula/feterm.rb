@@ -1,8 +1,8 @@
 class Feterm < Formula
   desc "GPU-rendered terminal with Cisco, Arista and Juniper syntax highlighting"
   homepage "https://faheeme.gitlab.io/feterm-site/"
-  url "https://gitlab.com/faheeme/feterm/-/archive/v0.7.1/feterm-v0.7.1.tar.gz"
-  sha256 "38ad39fd8b5909437c6474456ae6a473d9ee6a078b2209f2a2e5026bc6b6c24b"
+  url "https://gitlab.com/faheeme/feterm/-/archive/v0.7.2/feterm-v0.7.2.tar.gz"
+  sha256 "d4ebe8b982663b1f8da0f68d0a0c8c7dcfed81f37787d60006795da5c100990e"
   license "MIT"
   head "https://gitlab.com/faheeme/feterm.git", branch: "main"
 
@@ -15,7 +15,7 @@ class Feterm < Formula
   depends_on "pkgconf" => :build
   depends_on "fontconfig"
   depends_on "freetype"
-  # Linux users: FeTerm has COPR (Fedora/RHEL) and PPA (Ubuntu) packages.
+  # Linux users: FEterm has COPR (Fedora/RHEL) and PPA (Ubuntu) packages.
   depends_on :macos
   depends_on "pcre2"
   depends_on "sdl3"
@@ -37,14 +37,14 @@ class Feterm < Formula
 
   def caveats
     s = <<~EOS
-      To launch FeTerm from Launchpad, the Dock or Spotlight:
-        ln -sf #{opt_prefix}/FeTerm.app /Applications/FeTerm.app
+      To launch FEterm from Launchpad, the Dock or Spotlight:
+        ln -sf #{opt_prefix}/FEterm.app /Applications/FEterm.app
     EOS
     if Hardware::CPU.intel?
       s += <<~EOS
 
         Homebrew no longer provides ready-built packages for Intel Macs, so this
-        install and every upgrade compile FeTerm's libraries from source. The
+        install and every upgrade compile FEterm's libraries from source. The
         Intel disk image installs in seconds instead:
           https://faheeme.gitlab.io/feterm-site/download.html
       EOS
@@ -53,8 +53,8 @@ class Feterm < Formula
   end
 
   test do
-    assert_match "FeTerm #{version}", shell_output("#{bin}/feterm --version")
+    assert_match "FEterm #{version}", shell_output("#{bin}/feterm --version")
     assert_path_exists pkgshare/"fonts.conf"
-    assert_path_exists prefix/"FeTerm.app/Contents/MacOS/feterm"
+    assert_path_exists prefix/"FEterm.app/Contents/MacOS/feterm"
   end
 end
