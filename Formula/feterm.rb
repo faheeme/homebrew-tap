@@ -7,9 +7,9 @@ class Feterm < Formula
   head "https://gitlab.com/faheeme/feterm.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/faheeme/homebrew-tap/releases/download/feterm-0.7.1"
-    sha256 arm64_tahoe:   "c121af4abb69757eafdca1a0800add922fb9b5eae3af8eb763ba6480b0a2b916"
-    sha256 arm64_sequoia: "a9cdae5c99f21d7e2f7c3f50a7cf1ec3bf70ea75f02e53905e1f4ee40f0726b3"
+    root_url "https://github.com/faheeme/homebrew-tap/releases/download/feterm-0.7.2"
+    sha256 arm64_tahoe:   "dbd39d11678359b7cf5c47c4dadb7d49d377a14a67d9f7870e8932b26bc6b9cf"
+    sha256 arm64_sequoia: "6c05ca881a481c2c35fff30872400e1a8f02987f7d2da4174eca1ba4f40cbca8"
   end
 
   depends_on "pkgconf" => :build
